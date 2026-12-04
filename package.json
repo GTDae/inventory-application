@@ -1,0 +1,22 @@
+{
+  "name": "inventory-application",
+  "version": "1.0.0",
+  "description": "The Odin Project: Inventory Application, a stockroom for a braai shop built with Express, EJS and PostgreSQL",
+  "private": true,
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch --env-file-if-exists=.env app.js",
+    "seed": "node --env-file-if-exists=.env db/populatedb.js",
+    "test": "node --test --test-timeout=15000"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-validator": "^7.3.2",
+    "pg": "^8.23.1"
+  }
+}
