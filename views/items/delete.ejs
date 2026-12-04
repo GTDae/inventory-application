@@ -1,0 +1,13 @@
+<%- include('../partials/top') %>
+    <h1><%= title %></h1>
+    <%- include('../partials/errors') %>
+
+    <p>Delete <strong><%= item.name %></strong> from <%= item.categoryName %>? There <%= item.quantity === 1 ? 'is 1 unit' : 'are ' + item.quantity + ' units' %> in stock. This cannot be undone.</p>
+    <form method="POST" action="/items/<%= item.id %>/delete" class="form">
+      <%- include('../partials/password') %>
+      <p class="actions">
+        <button type="submit" class="danger">Yes, delete it</button>
+        <a href="/items/<%= item.id %>">Cancel</a>
+      </p>
+    </form>
+<%- include('../partials/bottom') %>

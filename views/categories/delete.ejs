@@ -1,0 +1,23 @@
+<%- include('../partials/top') %>
+    <h1><%= title %></h1>
+    <%- include('../partials/errors') %>
+
+    <% if (items.length > 0) { %>
+      <p>This category cannot be deleted yet. It still has <%= items.length %> <%= items.length === 1 ? 'item' : 'items' %> in it. Move each one to another category, or delete it, and then come back.</p>
+      <ul>
+        <% items.forEach((item) => { %>
+          <li><a href="/items/<%= item.id %>"><%= item.name %></a> (<a href="/items/<%= item.id %>/edit">move</a>)</li>
+        <% }) %>
+      </ul>
+      <p><a href="/categories/<%= category.id %>">Back to <%= category.name %></a></p>
+    <% } else { %>
+      <p>Delete the category <strong><%= category.name %></strong>? It has no items in it. This cannot be undone.</p>
+      <form method="POST" action="/categories/<%= category.id %>/delete" class="form">
+        <%- include('../partials/password') %>
+        <p class="actions">
+          <button type="submit" class="danger">Yes, delete it</button>
+          <a href="/categories/<%= category.id %>">Cancel</a>
+        </p>
+      </form>
+    <% } %>
+<%- include('../partials/bottom') %>
