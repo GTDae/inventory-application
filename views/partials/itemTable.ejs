@@ -1,0 +1,25 @@
+<%# A table of items. showCategory adds the category column on the all items page. %>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Item</th>
+        <% if (showCategory) { %><th scope="col">Category</th><% } %>
+        <th scope="col" class="number">Price</th>
+        <th scope="col" class="number">In stock</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% items.forEach((item) => { %>
+        <tr>
+          <th scope="row"><a href="/items/<%= item.id %>"><%= item.name %></a></th>
+          <% if (showCategory) { %><td><a href="/categories/<%= item.categoryId %>"><%= item.categoryName %></a></td><% } %>
+          <td class="number"><%= formatCents(item.priceCents) %></td>
+          <td class="number"><%= item.quantity %></td>
+          <td><span class="status <%= item.quantity === 0 ? 'out' : item.quantity <= lowStock ? 'low' : 'ok' %>"><%= stockLabel(item.quantity) %></span></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

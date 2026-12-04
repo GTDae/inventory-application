@@ -1,0 +1,29 @@
+<%- include('partials/top') %>
+    <h1><%= title %></h1>
+
+    <dl class="summary">
+      <div><dt>Items</dt><dd><%= summary.itemCount %></dd></div>
+      <div><dt>Units on hand</dt><dd><%= summary.unitCount %></dd></div>
+      <div><dt>Stock value</dt><dd><%= formatCents(summary.valueCents) %></dd></div>
+      <div><dt>Low or out</dt><dd><%= summary.lowCount %></dd></div>
+    </dl>
+
+    <div class="heading-row">
+      <h2>Categories</h2>
+      <a class="button secondary" href="/categories/new">New category</a>
+    </div>
+
+    <% if (categories.length === 0) { %>
+      <p class="empty">No categories yet. <a href="/categories/new">Add the first one.</a></p>
+    <% } else { %>
+      <ul class="cards">
+        <% categories.forEach((category) => { %>
+          <li class="card">
+            <h3><a href="/categories/<%= category.id %>"><%= category.name %></a></h3>
+            <% if (category.description) { %><p><%= category.description %></p><% } %>
+            <p class="meta"><%= category.itemCount %> <%= category.itemCount === 1 ? 'item' : 'items' %>, <%= category.unitCount %> <%= category.unitCount === 1 ? 'unit' : 'units' %></p>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+<%- include('partials/bottom') %>

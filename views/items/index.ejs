@@ -1,0 +1,8 @@
+<%- include('../partials/top') %>
+    <h1><%= title %></h1>
+    <% if (items.length === 0) { %>
+      <p class="empty">No items yet. <a href="/items/new">Add the first one.</a></p>
+    <% } else { %>
+      <%- include('../partials/itemTable', { items, showCategory: true }) %>
+    <% } %>
+<%- include('../partials/bottom') %>

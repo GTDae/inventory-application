@@ -1,0 +1,21 @@
+<%- include('../partials/top') %>
+    <p class="crumbs"><a href="/">Categories</a> / <a href="/categories/<%= item.categoryId %>"><%= item.categoryName %></a> / <%= item.name %></p>
+    <h1><%= item.name %></h1>
+    <% if (item.description) { %><p class="lede"><%= item.description %></p><% } %>
+
+    <dl class="details">
+      <dt>Category</dt>
+      <dd><a href="/categories/<%= item.categoryId %>"><%= item.categoryName %></a></dd>
+      <dt>Price</dt>
+      <dd><%= formatCents(item.priceCents) %></dd>
+      <dt>In stock</dt>
+      <dd><%= item.quantity %> <span class="status <%= item.quantity === 0 ? 'out' : item.quantity <= lowStock ? 'low' : 'ok' %>"><%= stockLabel(item.quantity) %></span></dd>
+      <dt>Value on hand</dt>
+      <dd><%= formatCents(item.priceCents * item.quantity) %></dd>
+    </dl>
+
+    <p class="actions">
+      <a class="button secondary" href="/items/<%= item.id %>/edit">Edit item</a>
+      <a class="button danger" href="/items/<%= item.id %>/delete">Delete item</a>
+    </p>
+<%- include('../partials/bottom') %>

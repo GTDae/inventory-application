@@ -1,0 +1,17 @@
+<%- include('../partials/top') %>
+    <p class="crumbs"><a href="/">Categories</a> / <%= category.name %></p>
+    <h1><%= category.name %></h1>
+    <% if (category.description) { %><p class="lede"><%= category.description %></p><% } %>
+
+    <p class="actions">
+      <a class="button" href="/items/new?category=<%= category.id %>">New item here</a>
+      <a class="button secondary" href="/categories/<%= category.id %>/edit">Edit category</a>
+      <a class="button danger" href="/categories/<%= category.id %>/delete">Delete category</a>
+    </p>
+
+    <% if (items.length === 0) { %>
+      <p class="empty">There are no items in this category.</p>
+    <% } else { %>
+      <%- include('../partials/itemTable', { items, showCategory: false }) %>
+    <% } %>
+<%- include('../partials/bottom') %>
