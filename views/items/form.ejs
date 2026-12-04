@@ -1,0 +1,43 @@
+<%- include('../partials/top') %>
+    <h1><%= title %></h1>
+    <%- include('../partials/errors') %>
+
+    <% if (categories.length === 0) { %>
+      <p class="empty">An item has to go in a category, and there are none yet. <a href="/categories/new">Add a category first.</a></p>
+    <% } else { %>
+      <form method="POST" action="<%= action %>" class="form">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required maxlength="80" value="<%= item.name ?? '' %>">
+        </div>
+        <div class="field">
+          <label for="categoryId">Category</label>
+          <select id="categoryId" name="categoryId" required>
+            <option value="">Choose a category</option>
+            <% categories.forEach((category) => { %>
+              <option value="<%= category.id %>" <%= Number(item.categoryId) === category.id ? 'selected' : '' %>><%= category.name %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="price">Price in rand</label>
+            <input id="price" name="price" type="text" inputmode="decimal" required placeholder="149.99" value="<%= item.price ?? '' %>">
+          </div>
+          <div class="field">
+            <label for="quantity">Quantity in stock</label>
+            <input id="quantity" name="quantity" type="number" min="0" step="1" required value="<%= item.quantity ?? '0' %>">
+          </div>
+        </div>
+        <div class="field">
+          <label for="description">Description (optional)</label>
+          <textarea id="description" name="description" rows="3" maxlength="500"><%= item.description ?? '' %></textarea>
+        </div>
+        <% if (needsPassword) { %><%- include('../partials/password') %><% } %>
+        <p class="actions">
+          <button type="submit">Save item</button>
+          <a href="<%= item.id ? '/items/' + item.id : '/' %>">Cancel</a>
+        </p>
+      </form>
+    <% } %>
+<%- include('../partials/bottom') %>
