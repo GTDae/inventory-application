@@ -4,6 +4,8 @@ An inventory app for an imaginary braai shop, built with Express, EJS and
 PostgreSQL for
 [The Odin Project](https://www.theodinproject.com/lessons/node-path-nodejs-inventory-application).
 
+![The stockroom page with totals and four categories](docs/screenshot.jpg)
+
 The home page lists the categories. Choose one to see its items. Categories
 and items can each be created, read, updated and deleted.
 
