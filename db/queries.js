@@ -4,6 +4,9 @@ const LOW_STOCK = 5;
 // PostgreSQL's error codes for the two constraint failures the app expects.
 const UNIQUE_VIOLATION = "23505";
 const FOREIGN_KEY_VIOLATION = "23503";
+// Deleting a row that others point at through ON DELETE RESTRICT has a code
+// of its own. PostgreSQL 18 reports it. Older versions report 23503.
+const RESTRICT_VIOLATION = "23001";
 
 // Ids come from the address bar. Anything that is not a plausible id can
 // not match a row, and would make PostgreSQL raise an error if sent.
@@ -72,7 +75,7 @@ function makeQueries(pool) {
         const { rowCount } = await pool.query("DELETE FROM categories WHERE id = $1", [id]);
         return rowCount === 1 ? "deleted" : "missing";
       } catch (error) {
-        if (error.code === FOREIGN_KEY_VIOLATION) return "has-items";
+        if (error.code === RESTRICT_VIOLATION || error.code === FOREIGN_KEY_VIOLATION) return "has-items";
         throw error;
       }
     },
